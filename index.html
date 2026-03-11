@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Nedir? | Yazılımcı Rehberi</title>
+    <style>
+        /* --- ORTAK TEMELLER --- */
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --primary: #6366f1;
+            --dark: #0f172a;
+            --bg-light: #f8fafc;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            overflow-x: hidden;
+        }
+
+        /* --- LOGIN SAYFASI ÖZEL (.login-page) --- */
+        .login-page {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-card {
+            background: var(--white);
+            width: 850px;
+            display: flex;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+        }
+
+        .login-left {
+            flex: 1;
+            background: var(--dark);
+            color: white;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-right {
+            flex: 1.2;
+            padding: 50px;
+        }
+
+        /* --- INDEX (GITHUB) SAYFASI ÖZEL (.index-page) --- */
+        .index-page {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Tasarımı */
+        .sidebar {
+            width: 260px;
+            background: var(--dark);
+            color: white;
+            padding: 30px 20px;
+            position: fixed;
+            height: 100vh;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 40px;
+        }
+
+        .logo-text span {
+            color: var(--primary);
+        }
+
+        .menu-link {
+            display: flex;
+            align-items: center;
+            color: #94a3b8;
+            padding: 14px 15px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .menu-link.active,
+        .menu-link:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+        }
+
+        .menu-link i {
+            margin-right: 12px;
+            font-size: 1.1rem;
+        }
+
+        /* İçerik Alanı */
+        .main-content {
+            margin-left: 260px;
+            width: calc(100% - 260px);
+            padding: 50px;
+        }
+
+        .content-header {
+            margin-bottom: 40px;
+        }
+
+        .badge {
+            background: #eef2ff;
+            color: var(--primary);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .content-header h1 {
+            font-size: 2.5rem;
+            margin: 15px 0;
+            color: var(--dark);
+        }
+
+        .content-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* Kartlar */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .wide-card {
+            margin-top: 30px;
+            background: linear-gradient(to right, #ffffff, #f1f5f9);
+        }
+
+        .github-list {
+            margin-top: 20px;
+            list-style: none;
+        }
+
+        .github-list li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .github-list i {
+            color: #22c55e;
+        }
+
+        /* Mobil Uyumluluk */
+        @media (max-width: 900px) {
+            .sidebar {
+                width: 80px;
+                padding: 20px 10px;
+            }
+
+            .sidebar span,
+            .sidebar .logo-text span {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 80px;
+                width: calc(100% - 80px);
+                padding: 30px;
+            }
+
+            .logo-text {
+                text-align: center;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body class="index-page">
+
+    <aside class="sidebar">
+        <div class="logo-text"><i class="fa-brands fa-github"></i> GitHub</div>
+        <nav>
+            <a href="#" class="menu-link active"><i class="fa-solid fa-house"></i> <span>Nedir?</span></a>
+            <a href="#" class="menu-link"><i class="fa-solid fa-code-branch"></i> <span>Git vs GitHub</span></a>
+            <a href="#" class="menu-link"><i class="fa-solid fa-book"></i> <span>Temel Komutlar</span></a>
+            <div class="menu-divider"></div>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="content-header">
+            <h1>GitHub: Yazılımın Kalbi</h1>
+        </header>
+
+        <div class="stats-row">
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-code-merge"></i></div>
+                <h3>Versiyon Kontrolü</h3>
+                <p>Git altyapısı ile kodlarınızın her adımını kaydedin, hiçbir değişikliği kaybetmeyin.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-users"></i></div>
+                <h3>İşbirliği</h3>
+                <p>Pull Request ve Issue özellikleri ile dünyanın her yerinden yazılımcılarla çalışın.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-globe"></i></div>
+                <h3>Açık Kaynak</h3>
+                <p>Milyonlarca projeye katkıda bulunun veya kendi projenizi dünyayla paylaşın.</p>
+            </div>
+        </div>
+    </main>
+
+</body>
+
+</html>
